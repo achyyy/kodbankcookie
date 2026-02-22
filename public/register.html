@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodbank - Register</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+            <i class="fas fa-moon dark-icon"></i>
+            <i class="fas fa-sun light-icon"></i>
+        </button>
+
+        <!-- Registration Section -->
+        <section id="register-section" class="glass-panel auth-panel"
+            style="display: block; opacity: 1; transform: translateY(0);">
+            <h2>Join Kodbank</h2>
+            <p class="subtitle">Create your premium account today.</p>
+            <form id="register-form">
+                <div class="input-group">
+                    <input type="text" id="reg-uid" placeholder="UID (Optional)">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="reg-username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="reg-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="reg-phone" placeholder="Phone Number">
+                </div>
+                <div class="input-group">
+                    <select id="reg-role" disabled>
+                        <option value="Customer" selected>Customer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <p class="switch-link">Already have an account? <a href="/login"
+                    style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Log in</a></p>
+        </section>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>

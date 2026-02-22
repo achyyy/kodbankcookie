@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodbank - Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="overflow: hidden;">
+    <div class="app-container">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+            <i class="fas fa-moon dark-icon"></i>
+            <i class="fas fa-sun light-icon"></i>
+        </button>
+
+        <!-- Main App Layout -->
+        <div id="main-app" class="main-layout" style="display: flex;">
+            <!-- Left Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="sidebar-top">
+                    <div class="menu-icon"><i class="fas fa-bars"></i></div>
+                    <div class="nav-item active" onclick="window.location.href='/dashboard'">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <div class="nav-item ai-advisor-btn" onclick="window.location.href='/chat'">
+                        <i class="fas fa-robot"></i>
+                        <span class="tooltip">AI Advisor</span>
+                    </div>
+                </div>
+                <div class="sidebar-bottom">
+                    <div class="nav-item logout-icon" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="content-tab" style="display: block; opacity: 1;">
+                    <div class="dashboard-grid">
+                        <!-- Left Column -->
+                        <div class="dash-col-left">
+                            <!-- Welcome Banner -->
+                            <div class="welcome-banner glass-panel">
+                                <h2>Welcome to Kodbank</h2>
+                                <p class="subtitle" id="welcome-msg" style="text-align: left;">Explore your financial
+                                    knowledge to better manage your money.</p>
+                                <div class="search-bar">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search...">
+                                </div>
+                            </div>
+                            <!-- Stat Cards -->
+                            <div class="stats-row">
+                                <div class="stat-card glass-panel green-glow">
+                                    <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                                    <div class="stat-info">
+                                        <div class="stat-title">Total income</div>
+                                        <div class="stat-value text-green">$ 2551.54</div>
+                                    </div>
+                                </div>
+                                <div class="stat-card glass-panel red-glow">
+                                    <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                                    <div class="stat-info">
+                                        <div class="stat-title">Total outcome</div>
+                                        <div class="stat-value text-red">$ 1010.54</div>
+                                    </div>
+                                </div>
+                                <div class="stat-card glass-panel blue-glow">
+                                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                                    <div class="stat-info">
+                                        <div class="stat-title">Investment</div>
+                                        <div class="stat-value text-blue">$ 550.21</div>
+                                    </div>
+                                </div>
+                                <div class="stat-card add-widget-card glass-panel">
+                                    <i class="fas fa-plus"></i> Add widget
+                                </div>
+                            </div>
+                            <!-- Analytics Report Placeholder -->
+                            <div class="analytic-reports glass-panel">
+                                <div class="reports-header">
+                                    <h3>Analytic reports</h3>
+                                    <button class="filter-btn"><i class="far fa-calendar-alt"></i> This week <i
+                                            class="fas fa-chevron-down ml-2"></i></button>
+                                </div>
+                                <div class="chart-placeholder">
+                                    <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+                                        <path d="M0,150 L100,80 L200,180 L300,50 L400,120 L500,20" fill="none"
+                                            stroke="rgba(34, 197, 94, 0.5)" stroke-width="3" />
+                                        <path d="M0,180 L100,120 L200,60 L300,150 L400,90 L500,80" fill="none"
+                                            stroke="rgba(59, 130, 246, 0.5)" stroke-width="3" />
+                                        <path d="M0,100 L100,160 L200,140 L300,190 L400,170 L500,150" fill="none"
+                                            stroke="rgba(239, 68, 68, 0.5)" stroke-width="3" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column (Wallet & Activity) -->
+                        <div class="dash-col-right">
+                            <!-- Wallet Card -->
+                            <div class="wallet-card premium-gradient">
+                                <div class="wallet-header">
+                                    <div class="wallet-name" id="wallet-username">KodUser</div>
+                                    <i class="fas fa-wifi"></i>
+                                </div>
+                                <div class="wallet-balance">
+                                    <div id="balance-display" class="hidden">
+                                        <span class="currency">$</span>
+                                        <span class="amount" id="balance-amount">0.00</span>
+                                    </div>
+                                </div>
+                                <div class="wallet-footer">
+                                    <div class="wallet-number">**** **** **** 8485</div>
+                                    <div class="wallet-logo">
+                                        <div class="circle c1"></div>
+                                        <div class="circle c2"></div>
+                                    </div>
+                                </div>
+                                <button id="check-balance-btn" class="btn-wallet shadow-glow">Check Balance</button>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="recent-activity glass-panel">
+                                <div class="activity-header">
+                                    <h3>Recent activity</h3>
+                                    <span class="see-all">See all</span>
+                                </div>
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="act-info">
+                                            <div class="act-title">Media Expert</div>
+                                            <div class="act-date">September 18, 15:15</div>
+                                        </div>
+                                        <div class="act-amount text-red">- $100.45</div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="act-info">
+                                            <div class="act-title">Robert Johnson</div>
+                                            <div class="act-date">September 15, 09:15</div>
+                                        </div>
+                                        <div class="act-amount text-green">+ $1205.00</div>
+                                    </div>
+                                </div>
+                                <button class="btn-secondary add-card-btn"><i class="fas fa-plus"></i> Add new
+                                    card</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>

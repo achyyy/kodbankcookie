@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodbank - AI Advisor</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="overflow: hidden;">
+    <div class="app-container">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+            <i class="fas fa-moon dark-icon"></i>
+            <i class="fas fa-sun light-icon"></i>
+        </button>
+
+        <!-- Main App Layout -->
+        <div id="main-app" class="main-layout" style="display: flex;">
+            <!-- Left Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="sidebar-top">
+                    <div class="menu-icon"><i class="fas fa-bars"></i></div>
+                    <div class="nav-item" onclick="window.location.href='/dashboard'">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <div class="nav-item active ai-advisor-btn" onclick="window.location.href='/chat'">
+                        <i class="fas fa-robot"></i>
+                        <span class="tooltip">AI Advisor</span>
+                    </div>
+                </div>
+                <div class="sidebar-bottom">
+                    <div class="nav-item logout-icon" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- AI Advisor Tab -->
+                <div id="ai-advisor-tab" class="content-tab" style="display: block; opacity: 1;">
+                    <div class="chat-container glass-panel" style="height: 100%;">
+                        <div class="chat-header">
+                            <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                            <div>
+                                <h2 style="text-align: left;">AI Advisor</h2>
+                                <p class="subtitle" style="margin:0; text-align:left;">Powered by Hugging Face
+                                    Qwen2.5-72B-Instruct</p>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message system-msg">
+                                Hello! I am your Kodbank AI Advisor. How can I help you manage your finances today?
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input"
+                                placeholder="Ask about your finances, budgeting, or investments...">
+                            <button id="send-chat-btn" class="btn-primary"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+
+</html>
